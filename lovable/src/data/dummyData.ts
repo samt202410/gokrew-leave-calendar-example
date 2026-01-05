@@ -1,0 +1,215 @@
+import { Employee, LeaveEvent, Holiday } from "@/types/leave";
+
+export const employees: Employee[] = [
+  { id: "e1", name: "Sarah Johnson" },
+  { id: "e2", name: "Michael Chen" },
+  { id: "e3", name: "Emily Rodriguez" },
+  { id: "e4", name: "David Kim" },
+  { id: "e5", name: "Jessica Thompson" },
+  { id: "e6", name: "Alex Martinez" },
+  { id: "e7", name: "Chris Anderson" },
+  { id: "e8", name: "Amanda White" },
+  { id: "e9", name: "Robert Taylor" },
+  { id: "e10", name: "Lisa Brown" },
+  { id: "e11", name: "James Wilson" },
+  { id: "e12", name: "Nicole Davis" },
+];
+
+export const leaveEvents: LeaveEvent[] = [
+  // Multi-day vacation spanning first week
+  {
+    id: "l1",
+    employeeId: "e1",
+    type: "Vacation",
+    startDate: "2025-12-30",
+    endDate: "2026-01-03",
+    status: "Executed",
+  },
+  // Week 1 leaves
+  {
+    id: "l2",
+    employeeId: "e2",
+    type: "WFH",
+    startDate: "2026-01-02",
+    endDate: "2026-01-02",
+    status: "Executed",
+  },
+  {
+    id: "l3",
+    employeeId: "e3",
+    type: "Sickday",
+    startDate: "2026-01-02",
+    endDate: "2026-01-02",
+    status: "Executed",
+  },
+  // Week 2 - Multiple leaves on same day (for overflow testing)
+  {
+    id: "l4",
+    employeeId: "e4",
+    type: "Vacation",
+    startDate: "2026-01-06",
+    endDate: "2026-01-10",
+    status: "Scheduled",
+  },
+  {
+    id: "l5",
+    employeeId: "e5",
+    type: "Personal",
+    startDate: "2026-01-06",
+    endDate: "2026-01-06",
+    dayPart: "AM",
+    status: "Scheduled",
+  },
+  {
+    id: "l6",
+    employeeId: "e6",
+    type: "WFH",
+    startDate: "2026-01-06",
+    endDate: "2026-01-08",
+    status: "Scheduled",
+  },
+  {
+    id: "l7",
+    employeeId: "e7",
+    type: "Sickleave",
+    startDate: "2026-01-06",
+    endDate: "2026-01-09",
+    status: "Executed",
+  },
+  {
+    id: "l8",
+    employeeId: "e8",
+    type: "Vacation",
+    startDate: "2026-01-06",
+    endDate: "2026-01-07",
+    status: "Scheduled",
+  },
+  {
+    id: "l9",
+    employeeId: "e9",
+    type: "Personal",
+    startDate: "2026-01-06",
+    endDate: "2026-01-06",
+    dayPart: "PM",
+    status: "Scheduled",
+  },
+  {
+    id: "l10",
+    employeeId: "e10",
+    type: "WFH",
+    startDate: "2026-01-06",
+    endDate: "2026-01-06",
+    status: "Scheduled",
+  },
+  // Cancelled leave (should appear muted/strikethrough)
+  {
+    id: "l11",
+    employeeId: "e11",
+    type: "Vacation",
+    startDate: "2026-01-08",
+    endDate: "2026-01-12",
+    status: "Cancelled",
+  },
+  // Week 3
+  {
+    id: "l12",
+    employeeId: "e12",
+    type: "Sickday",
+    startDate: "2026-01-13",
+    endDate: "2026-01-14",
+    status: "Executed",
+  },
+  {
+    id: "l13",
+    employeeId: "e2",
+    type: "Vacation",
+    startDate: "2026-01-15",
+    endDate: "2026-01-17",
+    status: "Scheduled",
+  },
+  {
+    id: "l14",
+    employeeId: "e3",
+    type: "WFH",
+    startDate: "2026-01-16",
+    endDate: "2026-01-16",
+    status: "Scheduled",
+  },
+  // Week 4 - MLK Day week
+  {
+    id: "l15",
+    employeeId: "e5",
+    type: "Vacation",
+    startDate: "2026-01-19",
+    endDate: "2026-01-23",
+    status: "Scheduled",
+  },
+  {
+    id: "l16",
+    employeeId: "e6",
+    type: "Sickleave",
+    startDate: "2026-01-20",
+    endDate: "2026-01-21",
+    status: "Executed",
+  },
+  // Week 5 - Month end
+  {
+    id: "l17",
+    employeeId: "e1",
+    type: "WFH",
+    startDate: "2026-01-26",
+    endDate: "2026-01-30",
+    status: "Scheduled",
+  },
+  {
+    id: "l18",
+    employeeId: "e4",
+    type: "Personal",
+    startDate: "2026-01-28",
+    endDate: "2026-01-28",
+    dayPart: "AM",
+    status: "Scheduled",
+  },
+  // Cross-month leave (spans into February)
+  {
+    id: "l19",
+    employeeId: "e8",
+    type: "Vacation",
+    startDate: "2026-01-29",
+    endDate: "2026-02-02",
+    status: "Scheduled",
+  },
+  // Another cancelled event
+  {
+    id: "l20",
+    employeeId: "e9",
+    type: "Sickday",
+    startDate: "2026-01-22",
+    endDate: "2026-01-22",
+    status: "Cancelled",
+  },
+  // Half-day examples
+  {
+    id: "l21",
+    employeeId: "e10",
+    type: "Personal",
+    startDate: "2026-01-14",
+    endDate: "2026-01-14",
+    dayPart: "PM",
+    status: "Scheduled",
+  },
+  {
+    id: "l22",
+    employeeId: "e7",
+    type: "WFH",
+    startDate: "2026-01-23",
+    endDate: "2026-01-23",
+    dayPart: "AM",
+    status: "Scheduled",
+  },
+];
+
+export const holidays: Holiday[] = [
+  { id: "h1", date: "2026-01-01", name: "New Year's Day" },
+  { id: "h2", date: "2026-01-19", name: "Martin Luther King Jr. Day" },
+];

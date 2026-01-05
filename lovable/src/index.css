@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* HR Platform Design System - Professional, Clean, Corporate */
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 20% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 15%;
+
+    --primary: 220 70% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 94%;
+    --secondary-foreground: 220 20% 25%;
+
+    --muted: 220 15% 96%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 220 15% 92%;
+    --accent-foreground: 220 20% 20%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 220 70% 50%;
+
+    --radius: 0.5rem;
+
+    /* Leave type colors */
+    --leave-vacation: 210 80% 92%;
+    --leave-vacation-text: 210 80% 35%;
+    --leave-vacation-border: 210 60% 80%;
+    
+    --leave-sickday: 30 85% 92%;
+    --leave-sickday-text: 30 80% 35%;
+    --leave-sickday-border: 30 60% 80%;
+    
+    --leave-sickleave: 15 85% 92%;
+    --leave-sickleave-text: 15 80% 35%;
+    --leave-sickleave-border: 15 60% 80%;
+    
+    --leave-wfh: 150 60% 92%;
+    --leave-wfh-text: 150 60% 30%;
+    --leave-wfh-border: 150 50% 75%;
+    
+    --leave-personal: 270 50% 93%;
+    --leave-personal-text: 270 50% 40%;
+    --leave-personal-border: 270 40% 80%;
+    
+    --holiday: 0 75% 94%;
+    --holiday-text: 0 70% 45%;
+    --holiday-border: 0 60% 85%;
+
+    --today-highlight: 220 70% 95%;
+    --today-border: 220 70% 60%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 20% 10%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 20% 13%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 20% 13%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 220 70% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 20%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 220 15% 22%;
+    --accent-foreground: 210 20% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 22%;
+    --ring: 220 70% 55%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .leave-chip {
+    @apply px-2 py-1 rounded text-xs font-medium truncate flex items-center gap-1;
+  }
+  
+  .leave-chip-vacation {
+    background-color: hsl(var(--leave-vacation));
+    color: hsl(var(--leave-vacation-text));
+    border: 1px solid hsl(var(--leave-vacation-border));
+  }
+  
+  .leave-chip-sickday {
+    background-color: hsl(var(--leave-sickday));
+    color: hsl(var(--leave-sickday-text));
+    border: 1px solid hsl(var(--leave-sickday-border));
+  }
+  
+  .leave-chip-sickleave {
+    background-color: hsl(var(--leave-sickleave));
+    color: hsl(var(--leave-sickleave-text));
+    border: 1px solid hsl(var(--leave-sickleave-border));
+  }
+  
+  .leave-chip-wfh {
+    background-color: hsl(var(--leave-wfh));
+    color: hsl(var(--leave-wfh-text));
+    border: 1px solid hsl(var(--leave-wfh-border));
+  }
+  
+  .leave-chip-personal {
+    background-color: hsl(var(--leave-personal));
+    color: hsl(var(--leave-personal-text));
+    border: 1px solid hsl(var(--leave-personal-border));
+  }
+  
+  .holiday-chip {
+    background-color: hsl(var(--holiday));
+    color: hsl(var(--holiday-text));
+    border: 1px solid hsl(var(--holiday-border));
+    @apply px-2 py-1 rounded text-xs font-medium truncate;
+  }
+  
+  .day-cell-today {
+    background-color: hsl(var(--today-highlight));
+    border-color: hsl(var(--today-border));
+  }
+}
