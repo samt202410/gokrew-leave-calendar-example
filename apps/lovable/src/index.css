@@ -1,8 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 /* HR Platform Design System - Professional, Clean, Corporate */
 
@@ -42,23 +42,23 @@
     --leave-vacation: 210 80% 92%;
     --leave-vacation-text: 210 80% 35%;
     --leave-vacation-border: 210 60% 80%;
-    
+
     --leave-sickday: 30 85% 92%;
     --leave-sickday-text: 30 80% 35%;
     --leave-sickday-border: 30 60% 80%;
-    
+
     --leave-sickleave: 15 85% 92%;
     --leave-sickleave-text: 15 80% 35%;
     --leave-sickleave-border: 15 60% 80%;
-    
+
     --leave-wfh: 150 60% 92%;
     --leave-wfh-text: 150 60% 30%;
     --leave-wfh-border: 150 50% 75%;
-    
+
     --leave-personal: 270 50% 93%;
     --leave-personal-text: 270 50% 40%;
     --leave-personal-border: 270 40% 80%;
-    
+
     --holiday: 0 75% 94%;
     --holiday-text: 0 70% 45%;
     --holiday-border: 0 60% 85%;
@@ -123,7 +123,7 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: "Inter", system-ui, sans-serif;
   }
 }
 
@@ -131,44 +131,44 @@
   .leave-chip {
     @apply px-2 py-1 rounded text-xs font-medium truncate flex items-center gap-1;
   }
-  
+
   .leave-chip-vacation {
     background-color: hsl(var(--leave-vacation));
     color: hsl(var(--leave-vacation-text));
     border: 1px solid hsl(var(--leave-vacation-border));
   }
-  
+
   .leave-chip-sickday {
     background-color: hsl(var(--leave-sickday));
     color: hsl(var(--leave-sickday-text));
     border: 1px solid hsl(var(--leave-sickday-border));
   }
-  
+
   .leave-chip-sickleave {
     background-color: hsl(var(--leave-sickleave));
     color: hsl(var(--leave-sickleave-text));
     border: 1px solid hsl(var(--leave-sickleave-border));
   }
-  
+
   .leave-chip-wfh {
     background-color: hsl(var(--leave-wfh));
     color: hsl(var(--leave-wfh-text));
     border: 1px solid hsl(var(--leave-wfh-border));
   }
-  
+
   .leave-chip-personal {
     background-color: hsl(var(--leave-personal));
     color: hsl(var(--leave-personal-text));
     border: 1px solid hsl(var(--leave-personal-border));
   }
-  
+
   .holiday-chip {
     background-color: hsl(var(--holiday));
     color: hsl(var(--holiday-text));
     border: 1px solid hsl(var(--holiday-border));
     @apply px-2 py-1 rounded text-xs font-medium truncate;
   }
-  
+
   .day-cell-today {
     background-color: hsl(var(--today-highlight));
     border-color: hsl(var(--today-border));

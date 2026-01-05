@@ -1,0 +1,13 @@
+{
+  "name": "gokrew-leave-calendar-example",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces && node scripts/assemble.mjs",
+    "dev:shell": "npm run dev -w apps/shell",
+    "dev:bolt": "npm run dev -w apps/bolt",
+    "dev:lovable": "npm run dev -w apps/lovable"
+  }
+}
